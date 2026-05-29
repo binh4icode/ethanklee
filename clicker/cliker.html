@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="clicker.css">
+</head>
+<body>
+    <h1 id="header">Hi, welcome to Java Script</h1>
+     <p>Score: <spam id= "score"></spam></p>
+     <button id="button">click to earn score</button>
+     <button id="button2">upgrade</button>
+     <div id="pic"></div>
+    <script>
+       var score = 0;
+       var click = 3;
+       var multiple = 1;
+       var cost = 20;
+       var score_display = document.getElementById("score");
+       var amount = 1.5;;
+       var pic = document.getElementById("pic");
+        
+
+
+
+
+
+
+       score_display.innerHTML = score;
+
+       var button = document.getElementById("button");
+
+       button.addEventListener("click", () => {
+    click = click * multiple;
+    score = score + click;
+       score_display.innerHTML = score;
+        
+       var image = document.createElement("img");
+       image.src = "king.png";
+       image.width= 100;
+       image.height= 100;
+       pic.appendChild(image);
+
+
+
+       })
+
+    
+       var upgrade_clicker = document.getElementById("button2");
+
+       upgrade_clicker.addEventListener("click",() =>{
+        if (score >= cost){
+            click = click * amount;
+            score = score - cost;
+            score_display.innerHTML = score
+            cost = 2*cost
+            amount = 1.5*amount
+        }
+       })
+    </script>
+</body>
+</html>
